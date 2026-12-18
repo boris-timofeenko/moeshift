@@ -5,7 +5,8 @@
 > 40 GB on disk in total): one with 64K context, one with 96K and the prompt cache off, which fits a
 > 16 GB Mac. It also lets `cache-ram` be set in the config. Tested on a MacBook Air M5 16 GB:
 > ~20 tok/s at 64K, ~4 GB worker memory. Upstream PR: https://github.com/davide-troiani/moeshift/pull/29.
-> Build from source as described in [docs/build.md](docs/build.md), then run `~/.local/bin/moeshift`.
+> Install: `brew tap boris-timofeenko/moeshift && brew trust boris-timofeenko/moeshift && brew install boris-timofeenko/moeshift/moeshift`
+> (remove the official formula first), or build from source as described in [docs/build.md](docs/build.md).
 
 **Run LLMs larger than your Mac's memory.**
 
