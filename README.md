@@ -5,8 +5,7 @@
 > 40 GB on disk in total): one with 64K context, one with 96K and the prompt cache off, which fits a
 > 16 GB Mac. It also lets `cache-ram` be set in the config. Tested on a MacBook Air M5 16 GB:
 > ~20 tok/s at 64K, ~4 GB worker memory. Upstream PR: https://github.com/davide-troiani/moeshift/pull/29.
-> Install: `brew tap boris-timofeenko/moeshift && brew trust boris-timofeenko/moeshift && brew install boris-timofeenko/moeshift/moeshift`
-> (remove the official formula first), or build from source as described in [docs/build.md](docs/build.md).
+> Install with Homebrew as shown in [Quick start](#quick-start), or build from source as described in [docs/build.md](docs/build.md).
 
 **Run LLMs larger than your Mac's memory.**
 
@@ -57,9 +56,14 @@ You'll need an Apple Silicon Mac with at least **8 GB of RAM** and
 [Homebrew](https://brew.sh/).
 
 ```sh
-brew install davide-troiani/moeshift/moeshift
+brew tap boris-timofeenko/moeshift
+brew trust boris-timofeenko/moeshift
+brew install boris-timofeenko/moeshift/moeshift
 moeshift
 ```
+
+If the official formula is installed, run `brew uninstall davide-troiani/moeshift/moeshift` first;
+models in `~/.moeshift` and your config stay.
 
 Choose a model on first launch. The first preset uses the same Qwen4
 quantization as the demo. MoEShift downloads the model, prepares the files and
