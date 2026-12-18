@@ -1,5 +1,12 @@
 # MoEShift
 
+> **Fork note (boris-timofeenko/moeshift).** This fork adds two Qwen4-35B-A3B setups to the
+> first-run wizard that use Unsloth's IQ4_NL n-gram table (11.5 GB instead of the 41 GB BF16 table,
+> 40 GB on disk in total): one with 64K context, one with 96K and the prompt cache off, which fits a
+> 16 GB Mac. It also lets `cache-ram` be set in the config. Tested on a MacBook Air M5 16 GB:
+> ~20 tok/s at 64K, ~4 GB worker memory. Upstream PR: https://github.com/davide-troiani/moeshift/pull/29.
+> Build from source as described in [docs/build.md](docs/build.md), then run `~/.local/bin/moeshift`.
+
 **Run LLMs larger than your Mac's memory.**
 
 MoEShift is an SSD-streaming inference engine for Apple Silicon. It loads model experts on demand, leaving more memory available for your applications.
