@@ -59,6 +59,13 @@ below to configure a model outside the wizard.
    and put it next to shard 1. The setup wizard handles this naming when it
    downloads the files or uses a local copy.
 
+   To save 29 GB, Qwen4 also runs with the IQ4_NL copy of the same table from
+   Unsloth ([`UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00002-of-00002.gguf`][qwen4-ngram-iq4nl],
+   11.5 GB, already numbered as shard 2 of 2). Name it like the BF16 table above.
+   [Unsloth's notes][qwen4-engram] report a 0.076 median relative RMSE per row
+   against BF16. The setup wizard offers it with 64K or 96K context; the 96K
+   preset sets `cache-ram` to `0` so it fits a 16 GB Mac.
+
 2. Prepare and verify the experts. For a Homebrew install, the example below
    assumes the Qwen4 GGUF shards are in Downloads. Adjust `MODEL` for your file
    (use the first shard for a split model) and choose a new or empty `EXPERTS`
@@ -90,6 +97,8 @@ below to configure a model outside the wizard.
 
 [qwen4-model]: https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/resolve/5ad37d0645bfce69cab202c1077fad1243e25bed/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf?download=true
 [qwen4-ngram]: https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/resolve/5ad37d0645bfce69cab202c1077fad1243e25bed/ngram/Qwen4-35B-A3B-ngram-BF16.gguf?download=true
+[qwen4-ngram-iq4nl]: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/3260a77d6f04ad2a5b227b1915b6a1d148140fad/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00002-of-00002.gguf?download=true
+[qwen4-engram]: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/blob/3260a77d6f04ad2a5b227b1915b6a1d148140fad/engram/README.md
 
 ## Qwen4 GSQ-RCO IQ3_XXS
 
