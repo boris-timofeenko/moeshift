@@ -193,6 +193,7 @@ The policy scores actual router demand with a 32-step half-life.
 | `args.moe-prefill-bank`, `args.moe-decode-bank` | `256` for Qwen4, `512` for Flash Next and `128` for Inkling. Larger prefill banks use more RAM. All presets retain `0` shared slots during decode. |
 | `args.n-gpu-layers`, `args.flash-attn` | `99`, `on`; expert execution requires Metal |
 | `args.cache-type-k`, `args.cache-type-v` | `q8_0` KV quantization; the Qwen4Exp indexer stores keys only |
+| `args.cache-ram` | Optional. Host-memory limit in MiB for the server's prompt cache; unset keeps llama.cpp's default (`8192`), `0` disables it, `-1` removes the limit. A single-slot agent reuses its own context without this cache, so `0` leaves more memory for larger `ctx-size` on 16 GB Macs. |
 | `args.no-mmap` | `false` for Qwen4 to enable [selective weight mapping](#selective-weight-mapping) on Apple Silicon; `true` to disable mapping. |
 | `env.LLAMA_MOE_DECODE_WINDOW` | `12` decode slots per layer |
 | `env.LLAMA_MOE_PROTECTED_SLOTS` | `6` extra slots for Qwen4 and Inkling, `24` for Flash Next. [Packed Qwen4](../docs/les/protected-decode-cache.md#slot-ownership) also assigns four base slots to the protected tier when enabled. Larger values use more RAM and can reduce SSD reads. Set to `0` to disable the protected tier. |
